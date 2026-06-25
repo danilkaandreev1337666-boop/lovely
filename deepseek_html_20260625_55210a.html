@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Для тебя ❤️</title>
+    <style>
+        /* ——— Общие стили ——— */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 40px 45px;
+            max-width: 600px;
+            width: 92%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #d63384;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #6c3b5e;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 14px 20px;
+            border: 2px solid #f8a5b5;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            width: 80%;
+            outline: none;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.7);
+            color: #4a2c3a;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #d63384;
+            box-shadow: 0 0 15px rgba(214, 51, 132, 0.3);
+        }
+
+        button {
+            background: #d63384;
+            color: white;
+            border: none;
+            padding: 14px 38px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.25s;
+            margin: 8px 6px;
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.3);
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #b82b6e;
+            box-shadow: 0 12px 28px rgba(214, 51, 132, 0.5);
+        }
+        button:active { transform: scale(0.95); }
+
+        .btn-yes {
+            background: #e8437e;
+        }
+        .btn-yes:hover { background: #c9356a; }
+
+        /* ——— Скрытые шаги ——— */
+        .step { display: none; }
+        .step.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(25px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ——— Фоновые сердечки ——— */
+        .heart-bg {
+            position: fixed;
+            font-size: 2rem;
+            color: rgba(214, 51, 132, 0.2);
+            animation: floatHeart 14s infinite linear;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) scale(0.8) rotate(0deg); opacity: 0.2; }
+            100% { transform: translateY(-10vh) scale(1.3) rotate(720deg); opacity: 0.7; }
+        }
+
+        /* ——— Кнопка-сердечко (шаг 3) ——— */
+        .heart-btn {
+            background: transparent;
+            border: none;
+            font-size: 4.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 15px 0;
+            padding: 0 20px;
+            display: inline-block;
+            box-shadow: none;
+            background: none;
+        }
+        .heart-btn:hover {
+            transform: scale(1.15) rotate(-5deg);
+            box-shadow: none;
+            background: none;
+        }
+
+        /* ——— Бьющееся сердце (шаг 4) ——— */
+        .beating-heart {
+            font-size: 8rem;
+            display: inline-block;
+            animation: beat 0.8s infinite alternate;
+            color: #e8437e;
+            margin: 10px 0;
+        }
+        @keyframes beat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.25); }
+        }
+
+        .word-container {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #d63384;
+            min-height: 4rem;
+            margin: 20px 0;
+        }
+        .word-container span {
+            display: inline-block;
+            opacity: 0;
+            transition: opacity 0.3s;
+            margin: 0 8px;
+        }
+        .word-container span.show {
+            opacity: 1;
+        }
+
+        /* ——— Слайдер котиков (шаг 6) ——— */
+        .slider-item {
+            display: none;
+        }
+        .slider-item.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        .slider-item img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin: 15px 0;
+        }
+        .slider-item p {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #6c3b5e;
+        }
+
+        .btn-next {
+            background: #d63384;
+        }
+
+        /* ——— Адаптив ——— */
+        @media (max-width: 480px) {
+            .container { padding: 25px 18px; }
+            h1 { font-size: 1.7rem; }
+            input { width: 100%; }
+            button { padding: 12px 22px; font-size: 1rem; }
+            .heart-btn { font-size: 3.2rem; }
+            .beating-heart { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновые сердечки -->
+    <div id="hearts-container"></div>
+
+    <!-- Основной блок -->
+    <div class="container">
+        <!-- Шаг 1: ввод имени -->
+        <div id="step1" class="step active">
+            <h1>Привет, моя хорошая! ❤️</h1>
+            <p>Напиши своё имя, чтобы я мог обратиться к тебе</p>
+            <input type="text" id="nameInput" placeholder="Твоё имя..." autocomplete="off" />
+            <br><br>
+            <button onclick="goToStep2()">Продолжить 💕</button>
+        </div>
+
+        <!-- Шаг 2: вопрос с двумя ДА -->
+        <div id="step2" class="step">
+            <h1>Я люблю тебя, а ты меня?</h1>
+            <div style="margin: 25px 0;">
+                <button class="btn-yes" onclick="showLove()">ДА</button>
+                <button class="btn-yes" onclick="showLove()">ДА</button>
+            </div>
+            <p style="font-size: 1rem; color: #a05a7a;">(обе кнопки одинаковые, нажимай любую 😉)</p>
+        </div>
+
+        <!-- Шаг 3: спасибо + кнопка-сердечко -->
+        <div id="step3" class="step">
+            <h1>
+                <span style="color:#d63384;">❤️</span>
+                Спасибо, что нажала на "Да" неожиданно и приятно, люблю тебя
+                <span id="userNameDisplay" style="color:#b82b6e; text-decoration: underline;"></span>
+                <span style="color:#d63384;">❤️</span>
+            </h1>
+            <p style="font-size: 1.2rem; margin-top: 10px;">Ты — самая лучшая на свете! 💖</p>
+            <br>
+            <button class="heart-btn" onclick="goToStep4()">❤️</button>
+            <p style="font-size: 1rem; color: #a05a7a;">(нажми на сердечко, тут что-то есть)</p>
+        </div>
+
+        <!-- Шаг 4: бьющееся сердце со словами -->
+        <div id="step4" class="step">
+            <div class="beating-heart" id="beatingHeart">❤️</div>
+            <div class="word-container" id="wordContainer"></div>
+            <p style="font-size: 0.9rem; color: #a05a7a;">Сердце бьётся в такт каждому слову...</p>
+        </div>
+
+        <!-- Шаг 5: кнопка "заглянуть" -->
+        <div id="step5" class="step">
+            <h1>Смотри, тут что-то есть</h1>
+            <button onclick="goToStep6()">Заглянуть 👀</button>
+        </div>
+
+        <!-- Шаг 6: слайдер с котиками -->
+        <div id="step6" class="step">
+            <div id="sliderContainer">
+                <!-- Слайды будут добавлены через JS -->
+            </div>
+            <br>
+            <button class="btn-next" id="nextSliderBtn" onclick="nextSlide()">Дальше ➡️</button>
+            <button class="btn-next" id="finishSliderBtn" style="display:none;" onclick="finishSlider()">Завершить 💘</button>
+        </div>
+
+        <!-- Шаг 7: финальное поздравление (после слайдера) -->
+        <div id="step7" class="step">
+            <h1>Ты — моё вдохновение! ❤️</h1>
+            <p style="font-size: 1.8rem;">Люблю тебя бесконечно!</p>
+            <p style="font-size: 1.2rem; color: #a05a7a;">(обнови страницу, чтобы начать заново)</p>
+        </div>
+    </div>
+
+    <script>
+        // ——— Фоновые сердечки ———
+        (function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const symbols = ['❤️', '💕', '💖', '💗', '💓'];
+            for (let i = 0; i < 25; i++) {
+                const el = document.createElement('div');
+                el.className = 'heart-bg';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (1.2 + Math.random() * 2.5) + 'rem';
+                el.style.animationDuration = (8 + Math.random() * 14) + 's';
+                el.style.animationDelay = (Math.random() * 20) + 's';
+                container.appendChild(el);
+            }
+        })();
+
+        // ——— Переключение шагов ———
+        function showStep(id) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // ——— Глобальные переменные ———
+        let userName = '';
+        let currentSlide = 0;
+        let sliderData = [];
+
+        // ——— Шаг 1 → 2 ———
+        function goToStep2() {
+            const input = document.getElementById('nameInput');
+            const name = input.value.trim();
+            if (name === '') {
+                alert('Пожалуйста, введите своё имя, милая! 😊');
+                return;
+            }
+            userName = name;
+            showStep('step2');
+        }
+        document.getElementById('nameInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') goToStep2();
+        });
+
+        // ——— Шаг 2 → 3 ———
+        function showLove() {
+            document.getElementById('userNameDisplay').textContent = userName;
+            showStep('step3');
+        }
+
+        // ——— Шаг 3 → 4 (бьющееся сердце) ———
+        function goToStep4() {
+            showStep('step4');
+            startBeatingHeart();
+        }
+
+        // ——— Бьющееся сердце + слова ———
+        function startBeatingHeart() {
+            const words = ['я', 'тебя', 'люблю'];
+            const container = document.getElementById('wordContainer');
+            container.innerHTML = '';
+            // Создаём span'ы для каждого слова
+            words.forEach((w, i) => {
+                const span = document.createElement('span');
+                span.textContent = w;
+                span.id = 'word-' + i;
+                container.appendChild(span);
+            });
+
+            let idx = 0;
+            // Показываем слова с интервалом 1 секунда (удар сердца)
+            const interval = setInterval(() => {
+                if (idx < words.length) {
+                    document.getElementById('word-' + idx).classList.add('show');
+                    idx++;
+                } else {
+                    clearInterval(interval);
+                    // После всех слов переходим к шагу 5 через 1.5 секунды
+                    setTimeout(() => {
+                        showStep('step5');
+                    }, 1500);
+                }
+            }, 1000);
+        }
+
+        // ——— Шаг 5 → 6 (слайдер) ———
+        function goToStep6() {
+            showStep('step6');
+            initSlider();
+        }
+
+        // ——— Инициализация слайдера с котиками ———
+        function initSlider() {
+            // Данные: текст и ссылка на картинку (замени на свои)
+            sliderData = [
+                { text: 'Это ты, когда грустишь 😿', img: 'https://cataas.com/cat/sad' },
+                { text: 'Это ты, когда весёлая 😸', img: 'https://cataas.com/cat/happy' },
+                { text: 'Это ты, когда удивлена 😯', img: 'https://cataas.com/cat/surprised' },
+                { text: 'Это ты, когда злишься 😾', img: 'https://cataas.com/cat/angry' },
+                { text: 'Это ты, когда сонная 😴', img: 'https://cataas.com/cat/sleeping' }
+            ];
+            currentSlide = 0;
+            renderSlide();
+            document.getElementById('nextSliderBtn').style.display = 'inline-block';
+            document.getElementById('finishSliderBtn').style.display = 'none';
+        }
+
+        function renderSlide() {
+            const container = document.getElementById('sliderContainer');
+            const data = sliderData[currentSlide];
+            container.innerHTML = `
+                <div class="slider-item active">
+                    <p>${data.text}</p>
+                    <img src="${data.img}" alt="котик" onerror="this.src='https://cataas.com/cat';" />
+                </div>
+            `;
+            // Управление кнопками
+            const nextBtn = document.getElementById('nextSliderBtn');
+            const finishBtn = document.getElementById('finishSliderBtn');
+            if (currentSlide === sliderData.length - 1) {
+                nextBtn.style.display = 'none';
+                finishBtn.style.display = 'inline-block';
+            } else {
+                nextBtn.style.display = 'inline-block';
+                finishBtn.style.display = 'none';
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < sliderData.length - 1) {
+                currentSlide++;
+                renderSlide();
+            }
+        }
+
+        function finishSlider() {
+            // Переход к финальному шагу
+            showStep('step7');
+        }
+
+        // ——— Обработка Enter на всех шагах (для удобства) ———
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const active = document.querySelector('.step.active');
+                if (active) {
+                    const id = active.id;
+                    if (id === 'step1') goToStep2();
+                    else if (id === 'step2') showLove();
+                    // на других шагах Enter не имеет действия
+                }
+            }
+        });
+    </script>
+</body>
+</html>
